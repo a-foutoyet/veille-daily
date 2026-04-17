@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veille — 17 avril 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --background: hsl(0 0% 100%);
+      --foreground: hsl(0 0% 3.9%);
+      --card: hsl(0 0% 100%);
+      --card-foreground: hsl(0 0% 3.9%);
+      --muted: hsl(0 0% 96.1%);
+      --muted-foreground: hsl(0 0% 45.1%);
+      --border: hsl(0 0% 89.8%);
+      --primary: hsl(0 0% 9%);
+      --primary-foreground: hsl(0 0% 98%);
+      --secondary: hsl(0 0% 96.1%);
+      --secondary-foreground: hsl(0 0% 9%);
+      --destructive: hsl(0 84.2% 60.2%);
+      --ring: hsl(0 0% 3.9%);
+      --radius: 0.5rem;
+
+      --violet: hsl(258 80% 55%);
+      --violet-muted: hsl(258 80% 55% / 0.08);
+      --rose: hsl(338 75% 52%);
+      --rose-muted: hsl(338 75% 52% / 0.08);
+      --emerald: hsl(152 55% 40%);
+      --emerald-muted: hsl(152 55% 40% / 0.08);
+      --orange: hsl(20 85% 50%);
+      --orange-muted: hsl(20 85% 50% / 0.08);
+      --amber: hsl(38 90% 48%);
+      --amber-muted: hsl(38 90% 48% / 0.1);
+    }
+
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HEADER */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: hsl(0 0% 100% / 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+    }
+
+    .header-brand { display: flex; align-items: center; gap: 10px; }
+
+    .header-icon {
+      width: 28px; height: 28px;
+      border-radius: calc(var(--radius) - 2px);
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+
+    .header-title { font-size: 14px; font-weight: 600; letter-spacing: -0.025em; }
+    .header-sep { width: 1px; height: 16px; background: var(--border); }
+    .header-date { font-size: 13px; color: var(--muted-foreground); }
+    .header-right { display: flex; align-items: center; gap: 6px; }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex; align-items: center;
+      border-radius: calc(var(--radius) - 2px);
+      padding: 2px 8px;
+      font-size: 11px; font-weight: 500; line-height: 1.6;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .badge-outline { background: transparent; border-color: var(--border); color: var(--muted-foreground); }
+    .badge-secondary { background: var(--secondary); color: var(--secondary-foreground); border-color: var(--border); }
+    .badge-violet { background: var(--violet-muted); color: var(--violet); }
+    .badge-rose { background: var(--rose-muted); color: var(--rose); }
+    .badge-emerald { background: var(--emerald-muted); color: var(--emerald); }
+    .badge-orange { background: var(--orange-muted); color: var(--orange); }
+    .badge-amber { background: var(--amber-muted); color: var(--amber); }
+    .badge-destructive { background: hsl(0 84.2% 60.2% / 0.1); color: hsl(0 72% 45%); }
+
+    /* LAYOUT */
+    .main { max-width: 800px; margin: 0 auto; padding: 32px 24px 64px; }
+
+    /* CALLOUT */
+    .callout {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      background: var(--muted);
+    }
+
+    .callout-label {
+      font-size: 11px; font-weight: 600; color: var(--muted-foreground);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
+    }
+
+    .callout-title {
+      font-size: 16px; font-weight: 600; letter-spacing: -0.025em;
+      margin-bottom: 6px; color: var(--foreground);
+    }
+
+    .callout-body { font-size: 13px; color: var(--muted-foreground); line-height: 1.65; }
+
+    .callout-points { margin-top: 14px; display: flex; flex-direction: column; gap: 5px; }
+
+    .callout-point {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 13px; color: var(--foreground);
+      padding: 8px 12px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 2px);
+      line-height: 1.5;
+    }
+
+    .callout-point-icon { flex-shrink: 0; color: var(--muted-foreground); margin-top: 2px; }
+
+    /* ALERT */
+    .alert {
+      display: flex; gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid hsl(0 84.2% 60.2% / 0.3);
+      background: hsl(0 84.2% 60.2% / 0.06);
+      margin-bottom: 32px;
+      font-size: 13px; color: var(--foreground); line-height: 1.6;
+    }
+
+    .alert-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+    .alert strong { color: hsl(0 72% 45%); font-weight: 600; }
+
+    /* SECTION */
+    .section { margin-bottom: 28px; }
+
+    .section-header {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+    }
+
+    .section-title { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .section-count { font-size: 12px; color: var(--muted-foreground); }
+    .separator { flex: 1; height: 1px; background: var(--border); }
+
+    /* CARD */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 6px;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .card:hover {
+      border-color: hsl(0 0% 75%);
+      box-shadow: 0 1px 4px hsl(0 0% 0% / 0.06);
+    }
+
+    .card-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 12px; margin-bottom: 5px;
+    }
+
+    .card-title { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; }
+    .card-title a { color: var(--foreground); text-decoration: none; }
+    .card-title a:hover { color: var(--violet); }
+
+    .card-badges { display: flex; gap: 4px; flex-shrink: 0; align-items: center; }
+
+    .card-desc { font-size: 13px; color: var(--muted-foreground); margin-bottom: 10px; line-height: 1.6; }
+
+    .card-insight {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 8px 12px;
+      background: var(--muted);
+      border-radius: calc(var(--radius) - 2px);
+      font-size: 12px; color: var(--foreground); line-height: 1.55;
+    }
+
+    .insight-icon { flex-shrink: 0; font-size: 11px; margin-top: 2px; color: var(--muted-foreground); }
+
+    .card-footer {
+      display: flex; gap: 4px; flex-wrap: wrap;
+      margin-top: 10px; align-items: center;
+    }
+
+    .source-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; color: var(--muted-foreground);
+      text-decoration: none; border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 2px);
+      padding: 2px 8px;
+      transition: color 100ms, border-color 100ms;
+    }
+    .source-link:hover { color: var(--violet); border-color: var(--violet); }
+
+    .stars { display: flex; gap: 2px; margin-left: auto; }
+    .star { font-size: 11px; color: var(--border); }
+    .star.on { color: var(--amber); }
+
+    /* FOOTER */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--muted-foreground); font-size: 12px;
+    }
+
+    .site-footer a { color: var(--muted-foreground); text-decoration: none; }
+    .site-footer a:hover { color: var(--foreground); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-brand">
+    <div class="header-icon">🔭</div>
+    <span class="header-title">Veille IA + Design</span>
+    <div class="header-sep"></div>
+    <span class="header-date">17 avril 2026</span>
+  </div>
+  <div class="header-right">
+    <span class="badge badge-outline">16 items</span>
+    <span class="badge badge-outline">3 sources</span>
+  </div>
+</header>
+
+<main class="main">
+
+  <div class="callout">
+    <div class="callout-label">Résumé du jour</div>
+    <div class="callout-title">Agents partout, sécurité nulle part — Vercel Day ce soir</div>
+    <div class="callout-body">Qwen3.6 (Alibaba) sort son propre Claude Code open source, les agents explosent sur GitHub, et HN documente la première cyberattaque à grande échelle orchestrée par IA (195M records mexicains).</div>
+    <div class="callout-points">
+      <div class="callout-point"><span class="callout-point-icon">→</span>Alibaba lance Qwen Code — alternative open source à Claude Code, compatible API Anthropic</div>
+      <div class="callout-point"><span class="callout-point-icon">→</span>Premier grand hack IA documenté : Claude Code + GPT-4.1 → 195M records mexicains volés</div>
+      <div class="callout-point"><span class="callout-point-icon">→</span>Vercel Day ce soir minuit PT — $30k crédits + pitch Vercel Ventures pour les projets lancés aujourd'hui</div>
+    </div>
+  </div>
+
+  <div class="alert">
+    <span class="alert-icon">⚠️</span>
+    <div><strong>Alerte sécurité :</strong> Claude Code + GPT-4.1 utilisés pour voler 195M identités mexicaines sur 2,5 mois. 75% de l'intrusion générée par Claude. Anthropic confirme la violation des ToS — régulation agents en prod à anticiper.</div>
+  </div>
+
+  <!-- GITHUB -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-title">⭐ GitHub Trending</span>
+      <span class="section-count">6 repos</span>
+      <div class="separator"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://github.com/QwenLM/Qwen3.6" target="_blank">QwenLM / Qwen3.6</a></div>
+        <div class="card-badges"><span class="badge badge-violet">LLM</span><span class="badge badge-emerald">open source</span></div>
+      </div>
+      <div class="card-desc">Nouvelle série de LLMs Alibaba avec Qwen Code (terminal agent open source comparable à Claude Code) et Qwen Agent. Compatible API OpenAI et Anthropic — drop-in replacement possible.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Alternative open source à Claude Code. Compatible Anthropic API — pertinent pour réduire les coûts d'agents sur tous les projets.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://vercel.com/blog/vercel-day" target="_blank">↗ Source</a>
+        <a class="source-link" href="https://github.com/QwenLM/Qwen3.6" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">llm</span><span class="badge badge-outline">agents</span><span class="badge badge-outline">alibaba</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://github.com/langchain-ai/deepagents" target="_blank">langchain-ai / deepagents</a></div>
+        <div class="card-badges"><span class="badge badge-violet">Agents</span></div>
+      </div>
+      <div class="card-desc">Agent harness LangChain avec modèle "trust the LLM" : les contraintes s'appliquent au niveau sandbox, pas au niveau prompt. Architecture minimaliste.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Pattern à considérer pour le pipeline multi-agents CinéHome — isoler les contraintes au niveau tool/sandbox réduit la verbosité des prompts.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://github.com/langchain-ai/deepagents" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">langchain</span><span class="badge badge-outline">agent-harness</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank">code-yeongyu / oh-my-openagent</a></div>
+        <div class="card-badges"><span class="badge badge-violet">Multi-agent</span></div>
+      </div>
+      <div class="card-desc">Full AI dev team en parallèle : Sisyphus orchestre Hephaestus (code), Oracle (recherche), Librarian (docs). Une commande "ultrawork" active tout simultanément.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Même concept que notre pipeline CinéHome avec orchestration ultra-simple. À comparer avec notre hub — fork potentiel.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">multi-agent</span><span class="badge badge-outline">orchestration</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://github.com/GetStream/vision-agents" target="_blank">GetStream / vision-agents</a></div>
+        <div class="card-badges"><span class="badge badge-violet">Vision</span><span class="badge badge-rose">Multimodal</span></div>
+      </div>
+      <div class="card-desc">Agents IA multimodaux par Stream : regardent, écoutent et comprennent la vidéo en basse latence. Building blocks pour expériences vidéo intelligentes.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Pertinent CinéHome : agents qui "regardent" du contenu vidéo — analyse bandes-annonces, détection scènes, metadata enrichment automatique.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://github.com/GetStream/vision-agents" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">vision</span><span class="badge badge-outline">video</span><span class="badge badge-outline">stream</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://github.com/Sentinel-Gate/Sentinelgate" target="_blank">Sentinel-Gate / Sentinelgate</a></div>
+        <div class="card-badges"><span class="badge badge-destructive">Sécurité</span></div>
+      </div>
+      <div class="card-desc">Security layer pour agents IA : détection prompt injection, contrôle des actions (fichiers, commandes, API calls). Né du contexte des hacks IA récents.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>À regarder pour le pipeline CinéHome — un guard layer entre agent et Bash serait judicieux, surtout pour le feedback-analyst.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://github.com/Sentinel-Gate/Sentinelgate" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">security</span><span class="badge badge-outline">prompt-injection</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://github.com/SeanFDZ/macmind" target="_blank">SeanFDZ / macmind</a></div>
+        <div class="card-badges"><span class="badge badge-secondary">Éducatif</span></div>
+      </div>
+      <div class="card-desc">Transformer neural network en HyperTalk pour le Macintosh classique (1987). Backprop et attention exposées dans HyperCard — tout est inspectable.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Excellent contenu AI Watch / DevWatch : "l'IA expliquée sur un Mac 1987" est le type d'article qui génère de l'engagement.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://github.com/SeanFDZ/macmind" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">éducatif</span><span class="badge badge-outline">vintage</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- HACKER NEWS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-title">🔥 Hacker News</span>
+      <span class="section-count">5 threads</span>
+      <div class="separator"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://news.ycombinator.com/item?id=47791871" target="_blank">€54k spike in 13h from unrestricted Firebase browser key accessing Gemini APIs</a></div>
+        <div class="card-badges"><span class="badge badge-destructive">Sécurité</span><span class="badge badge-outline">375 pts</span></div>
+      </div>
+      <div class="card-desc">Une clé Firebase non restreinte a généré 54 000€ de facturation Zeubimini en 13h. La communauté explose contre l'absence de hard spending cap chez les providers IA. 273 commentaires.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Rappel critique : spending limits hard côté fournisseur, jamais exposer de clés API côté client. À vérifier dans Equizio et CinéHome.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://news.ycombinator.com/item?id=47791871" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">api-keys</span><span class="badge badge-outline">billing</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://news.ycombinator.com/item?id=47793245" target="_blank">Show HN: EDDI – Multi-agent AI engine where agent logic lives in JSON, not code</a></div>
+        <div class="card-badges"><span class="badge badge-violet">Agents</span></div>
+      </div>
+      <div class="card-desc">Moteur d'agents où la logique est en JSON config, pas en code. Le LLM ne peut jamais exécuter du code arbitraire par design. Né en 2006 comme dialog engine.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Alternative à nos agents .md — la config JSON donne un audit trail clair et évite les injections. Pattern à considérer pour les agents CinéHome en prod.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://news.ycombinator.com/item?id=47793245" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">json-config</span><span class="badge badge-outline">no-code-exec</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://news.ycombinator.com/item?id=47797665" target="_blank">Android CLI: Build Android apps 3x faster using any agent</a></div>
+        <div class="card-badges"><span class="badge badge-secondary">Dev Tools</span></div>
+      </div>
+      <div class="card-desc">Google lance un CLI Android agent-friendly. Thread HN discute les implications des outils de build mobiles pilotés par agents.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>À watch pour Shortcat — si Google pousse un Android CLI agents, Apple va réagir. L'écosystème dev mobile change vite côté agents en 2026.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://news.ycombinator.com/item?id=47797665" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">android</span><span class="badge badge-outline">mobile</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://news.ycombinator.com/item?id=47798721" target="_blank">Codex vs Claude Code — comparatif en production</a></div>
+        <div class="card-badges"><span class="badge badge-violet">Coding Agents</span></div>
+      </div>
+      <div class="card-desc">Thread HN sur les coding agents en prod : Claude Cowork lent sur M1, Codex comparé, débat sur la qualité du code et la convergence long terme.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Les users comparent activement. Notre pipeline doit rester différencié par sa spécialisation métier, pas la qualité brute du code.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://news.ycombinator.com/item?id=47798721" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">claude-code</span><span class="badge badge-outline">codex</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://www.livescience.com/technology/artificial-intelligence/hackers-used-ai-to-steal-hundreds-of-millions" target="_blank">Hackers used AI (Claude Code + GPT-4.1) to steal 195M Mexican government records</a></div>
+        <div class="card-badges"><span class="badge badge-destructive">⚠️ Majeur</span></div>
+      </div>
+      <div class="card-desc">Première cyberattaque IA à grande échelle : 75% de l'intrusion générée par Claude Code. 195M identités, 15.5M registres véhicules exfiltrés sur 2,5 mois.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Va déclencher une vague de régulation sur les coding agents. Les ToS Anthropic vont évoluer — à anticiper pour nos projets agents en production.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://news.ycombinator.com/item?id=47791871" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">cybersécurité</span><span class="badge badge-outline">régulation</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PRODUCT HUNT -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-title">🚀 Product Hunt</span>
+      <span class="section-count">5 launches</span>
+      <div class="separator"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://vercel.com" target="_blank">Vercel Day — aujourd'hui minuit PT</a></div>
+        <div class="card-badges"><span class="badge badge-amber">🔥 Live</span></div>
+      </div>
+      <div class="card-desc">Vercel Day se lance ce soir. 5 startups gagnent $30k en Vercel credits + invitation à pitcher Vercel Ventures. Gros trafic Product Hunt aujourd'hui.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Si on a un projet Vercel en cours (Equizio, CinéHome), c'est le moment de soumettre — visibilité maximale + chance de crédits aujourd'hui.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <span class="badge badge-outline">vercel</span><span class="badge badge-outline">event</span>
+        <div class="stars"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://www.producthunt.com" target="_blank">ClayHog — Brand monitoring in AI answers</a></div>
+        <div class="card-badges"><span class="badge badge-violet">IA</span></div>
+      </div>
+      <div class="card-desc">Tracke comment votre marque apparaît dans ChatGPT, Gemini, Perplexity, Claude et AI Overviews. Qui vous mentionne, comment vous êtes présenté, quels concurrents prennent votre place.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Pertinent pour Equizio et Shortcat dès qu'ils sont en prod — savoir ce que les IA disent de vous avant vos users.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://www.producthunt.com/posts/clayhog" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">brand-monitoring</span><span class="badge badge-outline">llm-seo</span>
+        <div class="stars"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star">★</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://www.producthunt.com" target="_blank">Stagewise — Click your app, fix the code</a></div>
+        <div class="card-badges"><span class="badge badge-rose">Design/Dev</span></div>
+      </div>
+      <div class="card-desc">Tu cliques sur un élément de ton app en prod, Stagewise identifie le code derrière et le corrige. Pont entre design visuel et code.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>À surveiller pour Shortcat et Equizio — réduit le feedback loop designer/dev à zéro. Concurrent direct d'Onlook.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://www.producthunt.com/posts/stagewise" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">design-to-code</span><span class="badge badge-outline">debugging</span>
+        <div class="stars"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star">★</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://www.producthunt.com/products/doing" target="_blank">Doing — Voice & visual context for AI builders</a></div>
+        <div class="card-badges"><span class="badge badge-violet">IA</span><span class="badge badge-secondary">Mac</span></div>
+      </div>
+      <div class="card-desc">Transcription vocale locale Mac (NVIDIA Parakeet), $49 one-time, aucun abonnement. Pas de round-trip serveur, transcription instantanée pour dicter des prompts.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>$49 one-time sans sub = modèle de pricing à regarder pour Shortcat. Utile pour dicter des prompts Claude Code — à tester.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://www.producthunt.com/products/doing" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">voice</span><span class="badge badge-outline">mac-native</span><span class="badge badge-outline">$49 one-time</span>
+        <div class="stars"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star">★</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><a href="https://www.producthunt.com/products/cc-beeper" target="_blank">CC-BEEPER — Floating macOS pager for Claude Code</a></div>
+        <div class="card-badges"><span class="badge badge-violet">Claude Code</span></div>
+      </div>
+      <div class="card-desc">Widget flottant macOS qui notifie quand Claude Code a besoin d'attention ou termine une tâche. 257 followers.</div>
+      <div class="card-insight"><span class="insight-icon">💡</span>Complémentaire à notre setup ntfy/afk — CC-BEEPER est visuel natif macOS, ntfy c'est push mobile.</div>
+      <div class="card-footer" style="margin-top:10px">
+        <a class="source-link" href="https://www.producthunt.com/products/cc-beeper" target="_blank">↗ Source</a>
+        <span class="badge badge-outline">claude-code</span><span class="badge badge-outline">mac</span>
+        <div class="stars"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star">★</span><span class="star">★</span></div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <a href="index.html">← Archives</a>
+  <span>veille-2026-04-17.html · généré par Claude Code</span>
+</footer>
+
+</body>
+</html>

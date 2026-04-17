@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr" data-date="YYYY-MM-DD">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veille — YYYY-MM-DD</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface2: #1a1a1a;
+      --border: #222222;
+      --border2: #2a2a2a;
+      --text: #e8e8e8;
+      --muted: #666666;
+      --subtle: #444444;
+      --accent-ai: #7c6af7;
+      --accent-ai-bg: rgba(124, 106, 247, 0.08);
+      --accent-design: #f76a9b;
+      --accent-design-bg: rgba(247, 106, 155, 0.08);
+      --accent-gh: #58d68d;
+      --accent-gh-bg: rgba(88, 214, 141, 0.07);
+      --accent-hn: #ff6b35;
+      --accent-hn-bg: rgba(255, 107, 53, 0.07);
+      --accent-ph: #da552f;
+      --accent-ph-bg: rgba(218, 85, 47, 0.07);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* HEADER */
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent-ai), var(--accent-design));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+
+    .header-date {
+      font-size: 13px;
+      color: var(--muted);
+      font-family: "SF Mono", "Fira Code", monospace;
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 16px;
+    }
+
+    .stat {
+      text-align: right;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    /* SUMMARY CARD */
+    .summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .summary-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-ai);
+      margin-bottom: 12px;
+    }
+
+    .summary-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .summary-body {
+      color: #aaaaaa;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .key-points {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .key-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface2);
+      border-radius: 8px;
+      border-left: 2px solid var(--accent-ai);
+      font-size: 13px;
+      color: #cccccc;
+    }
+
+    .key-point::before {
+      content: "→";
+      color: var(--accent-ai);
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    /* SECTION */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .section-icon.gh { background: var(--accent-gh-bg); }
+    .section-icon.hn { background: var(--accent-hn-bg); }
+    .section-icon.ph { background: var(--accent-ph-bg); }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+
+    .section-count {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface2);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* ITEM CARD */
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+
+    .item:hover {
+      border-color: var(--border2);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.1px;
+    }
+
+    .item-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .item-title a:hover {
+      color: var(--accent-ai);
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .badge-ai { background: var(--accent-ai-bg); color: var(--accent-ai); }
+    .badge-design { background: var(--accent-design-bg); color: var(--accent-design); }
+    .badge-stars { background: rgba(88, 214, 141, 0.1); color: var(--accent-gh); }
+    .badge-score { background: rgba(218, 85, 47, 0.1); color: var(--accent-ph); }
+
+    .item-desc {
+      font-size: 13px;
+      color: #999999;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .item-takeaway {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface2);
+      border-radius: 6px;
+      font-size: 12px;
+      color: #bbbbbb;
+      line-height: 1.5;
+    }
+
+    .takeaway-icon {
+      flex-shrink: 0;
+      color: var(--accent-ai);
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .item-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* EMPTY STATE */
+    .empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-style: italic;
+    }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: "SF Mono", "Fira Code", monospace;
+    }
+
+    /* RATING DOTS */
+    .rating {
+      display: flex;
+      gap: 3px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border2);
+    }
+    .dot.on { background: var(--accent-ph); }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <div class="header-icon">🔭</div>
+      <div>
+        <div class="header-title">Veille IA + Design</div>
+        <div class="header-date">YYYY-MM-DD · générée à 07:xx</div>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="stat">
+        <div class="stat-num">XX</div>
+        <div class="stat-label">items</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">sources</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- RÉSUMÉ DU JOUR -->
+    <div class="summary">
+      <div class="summary-label">✦ Résumé du jour</div>
+      <div class="summary-title">TITRE_RÉSUMÉ_DU_JOUR</div>
+      <div class="summary-body">DESCRIPTION_GÉNÉRALE_EN_2_3_PHRASES</div>
+      <div class="key-points">
+        <div class="key-point">POINT_CLÉ_1</div>
+        <div class="key-point">POINT_CLÉ_2</div>
+        <div class="key-point">POINT_CLÉ_3</div>
+      </div>
+    </div>
+
+    <!-- GITHUB TRENDING -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon gh">⭐</div>
+        <div class="section-title">GitHub Trending</div>
+        <div class="section-count">X repos</div>
+      </div>
+
+      <!-- EXEMPLE ITEM GITHUB -->
+      <div class="item">
+        <div class="item-top">
+          <div class="item-title">
+            <a href="URL_REPO" target="_blank">owner/repo-name</a>
+          </div>
+          <div class="item-meta">
+            <span class="badge badge-ai">IA</span>
+            <span class="badge badge-stars">★ XXXX</span>
+          </div>
+        </div>
+        <div class="item-desc">Description du repo en français.</div>
+        <div class="item-takeaway">
+          <span class="takeaway-icon">💡</span>
+          Ce qu'il faut en retenir pour nos projets.
+        </div>
+        <div class="item-tags">
+          <span class="tag">python</span>
+          <span class="tag">llm</span>
+          <span class="tag">agents</span>
+        </div>
+      </div>
+
+      <!-- Répéter les items ici -->
+
+    </div>
+
+    <!-- HACKER NEWS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon hn">🔥</div>
+        <div class="section-title">Hacker News</div>
+        <div class="section-count">X threads</div>
+      </div>
+
+      <!-- EXEMPLE ITEM HN -->
+      <div class="item">
+        <div class="item-top">
+          <div class="item-title">
+            <a href="URL_HN_THREAD" target="_blank">Titre du thread HN</a>
+          </div>
+          <div class="item-meta">
+            <span class="badge badge-ai">IA</span>
+          </div>
+        </div>
+        <div class="item-desc">Résumé du thread en 1-2 phrases.</div>
+        <div class="item-takeaway">
+          <span class="takeaway-icon">💡</span>
+          Ce qu'il faut en retenir.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PRODUCT HUNT -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon ph">🚀</div>
+        <div class="section-title">Product Hunt</div>
+        <div class="section-count">X launches</div>
+      </div>
+
+      <!-- EXEMPLE ITEM PH -->
+      <div class="item">
+        <div class="item-top">
+          <div class="item-title">
+            <a href="URL_PRODUCTHUNT" target="_blank">Nom du produit</a>
+          </div>
+          <div class="item-meta">
+            <span class="badge badge-design">Design</span>
+            <span class="badge badge-score">▲ XXX</span>
+          </div>
+        </div>
+        <div class="item-desc">Pitch en 1 phrase.</div>
+        <div class="item-takeaway">
+          <span class="takeaway-icon">💡</span>
+          Intérêt pour Shortcat / CinéHome / Equizio.
+        </div>
+        <div class="item-tags">
+          <span class="tag">design</span>
+          <span class="tag">ux</span>
+          <div class="rating">
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span>veille-YYYY-MM-DD.html</span>
+    <span>généré par Claude Desktop routine · 07h00</span>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veille IA + Design — Archives</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface2: #1a1a1a;
+      --border: #222222;
+      --text: #e8e8e8;
+      --muted: #666666;
+      --accent-ai: #7c6af7;
+      --accent-design: #f76a9b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent-ai), var(--accent-design));
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .header-text h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .header-text p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 32px;
+    }
+
+    .month-group {
+      margin-bottom: 32px;
+    }
+
+    .month-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .entry:hover {
+      border-color: #333;
+      background: var(--surface2);
+    }
+
+    .entry-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .entry-date {
+      font-family: "SF Mono", "Fira Code", monospace;
+      font-size: 13px;
+      color: var(--accent-ai);
+      font-weight: 600;
+      min-width: 80px;
+    }
+
+    .entry-title {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .entry-count {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface2);
+      padding: 2px 8px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--muted);
+    }
+
+    .empty-state p { font-size: 14px; margin-top: 8px; }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: "SF Mono", monospace;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="icon">🔭</div>
+    <div class="header-text">
+      <h1>Veille IA + Design</h1>
+      <p>Archive quotidienne — GitHub · Hacker News · Product Hunt</p>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="month-group">
+      <div class="month-label">Avril 2026</div>
+      <a class="entry" href="veille-2026-04-17.html">
+        <div class="entry-left">
+          <span class="entry-date">17 avr.</span>
+          <span class="entry-title">Agents partout, sécurité nulle part, Vercel Day aujourd'hui</span>
+        </div>
+        <span class="entry-count">16 items</span>
+      </a>
+    </div>
+
+    <!--
+      FORMAT D'ENTRÉE À AJOUTER PAR LA ROUTINE :
+
+      <div class="month-group">
+        <div class="month-label">Avril 2026</div>
+        <a class="entry" href="veille-2026-04-18.html">
+          <div class="entry-left">
+            <span class="entry-date">18 avr.</span>
+            <span class="entry-title">Résumé titre du jour</span>
+          </div>
+          <span class="entry-count">14 items</span>
+        </a>
+      </div>
+    -->
+
+  </div>
+
+  <div class="footer">veille-daily/index.html · mis à jour par la routine</div>
+
+</body>
+</html>
